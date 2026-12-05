@@ -1,0 +1,30 @@
+{
+  "name": "n8n-nodes-ipwhois-net",
+  "version": "1.0.0",
+  "description": "n8n node for IPWHOIS.net: IP and domain lookup, your own IP, full IP details, blacklist status and MAC vendor.",
+  "keywords": ["n8n-community-node-package", "ip", "ip lookup", "geolocation", "blacklist", "mac address", "ipwhois"],
+  "license": "MIT",
+  "homepage": "https://ipwhois.net/api",
+  "author": { "name": "IPWHOIS.net", "email": "info@ipwhois.net" },
+  "main": "index.js",
+  "files": ["dist", "index.js"],
+  "scripts": {
+    "build": "rm -rf dist && tsc && cp nodes/IPWhois/ipwhois.svg dist/nodes/IPWhois/ && cp credentials/ipwhois.svg dist/credentials/",
+    "test": "npm run build && node --test test/*.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": ["dist/credentials/IPWhoisApi.credentials.js"],
+    "nodes": ["dist/nodes/IPWhois/IPWhois.node.js"]
+  },
+  "devDependencies": {
+    "n8n-workflow": "*",
+    "typescript": "^5.8.2",
+    "@types/node": "^22.13.10"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
