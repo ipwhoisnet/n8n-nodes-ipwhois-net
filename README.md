@@ -19,6 +19,7 @@ Self-hosted with npm: `npm install n8n-nodes-ipwhois-net` in your n8n custom fol
 | IP Details | yes | everything about one address: location, time zone, network, connection type, security flags |
 | Blacklist Status | yes | `listed: true` or `false` |
 | MAC Vendor | yes | vendor, block and device type of a MAC address or OUI |
+| ASN | yes | who runs an AS number, its countries and how many IP ranges it holds |
 | Key Usage | yes | plan and quota of your key |
 
 The node can also be used as a tool by n8n AI agents.

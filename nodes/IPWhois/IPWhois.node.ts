@@ -65,6 +65,12 @@ export class IPWhois implements INodeType {
 						action: 'Look up the vendor of a MAC address',
 					},
 					{
+						name: 'ASN',
+						value: 'asn',
+						action: 'Look up an AS number',
+						description: 'Who runs an autonomous system, its countries and how many IP ranges it holds',
+					},
+					{
 						name: 'Key Usage',
 						value: 'usage',
 						action: 'Get the plan and quota of the API key',
@@ -89,6 +95,15 @@ export class IPWhois implements INodeType {
 				required: true,
 				placeholder: '8.8.8.8',
 				displayOptions: { show: { operation: ['ip', 'blacklist'] } },
+			},
+			{
+				displayName: 'AS Number',
+				name: 'asn',
+				type: 'string',
+				default: '',
+				required: true,
+				placeholder: 'AS15169',
+				displayOptions: { show: { operation: ['asn'] } },
 			},
 			{
 				displayName: 'MAC Address',
@@ -128,6 +143,9 @@ export class IPWhois implements INodeType {
 					req.url = `${API}/${operation}/${ip}`;
 				} else if (operation === 'mac') {
 					req.url = `${API}/mac/${encodeURIComponent(String(this.getNodeParameter('mac', i)).trim())}`;
+				} else if (operation === 'asn') {
+					const asn = String(this.getNodeParameter('asn', i)).trim().replace(/^AS/i, '');
+					req.url = `${API}/asn/${encodeURIComponent(asn)}`;
 				} else {
 					req.url = `${API}/usage`;
 				}

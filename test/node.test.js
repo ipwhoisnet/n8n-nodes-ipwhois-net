@@ -40,6 +40,13 @@ test('key operations use the credential and the right path', async () => {
   assert.equal(seen[0].req.url, 'https://ipwhois.net/api/v1/mac/00%3A1A%3A2B');
 });
 
+test('asn operation uses the right path', async () => {
+  const seen = [];
+  const node = new IPWhois();
+  await node.execute.call(ctx({ operation: 'asn', asn: 'AS15169' }, { key: 'k', seen, answer: { success: true } }));
+  assert.equal(seen[0].req.url, 'https://ipwhois.net/api/v1/asn/15169');
+});
+
 test('descriptions are complete', () => {
   const d = new IPWhois().description;
   assert.equal(d.name, 'ipwhois');

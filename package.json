@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-ipwhois-net",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "n8n node for IPWHOIS.net: IP and domain lookup, your own IP, full IP details, blacklist status and MAC vendor.",
   "keywords": ["n8n-community-node-package", "ip", "ip lookup", "geolocation", "blacklist", "mac address", "ipwhois"],
   "license": "MIT",
